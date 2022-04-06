@@ -33,3 +33,29 @@ version = "0.1.0"
 dependencies = [
  "aoc-utils",
 ]
+
+[[package]]
+name = "day-05"
+version = "0.1.0"
+dependencies = [
+ "aoc-utils",
+ "md5",
+]
+
+[[package]]
+name = "day-06"
+version = "0.1.0"
+dependencies = [
+ "aoc-utils",
+]
+
+[[package]]
+name = "day-07"
+version = "0.1.0"
+dependencies = [
+ "aoc-utils",
+]
+
+[[package]]
+name = "md5"
+version = "0.1.0"
