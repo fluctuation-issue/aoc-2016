@@ -183,5 +183,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "day-25"
+version = "0.1.0"
+dependencies = [
+ "aoc-utils",
+ "assembunny",
+]
+
+[[package]]
 name = "md5"
 version = "0.1.0"

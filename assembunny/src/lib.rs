@@ -87,6 +87,10 @@ impl std::str::FromStr for Instruction {
 				Value::Register(Register(character))
 			};
 			Ok(Self::Toggle(value))
+		} else if let Some(transmit_string) = string.strip_prefix("out") {
+			let value_string = transmit_string.trim();
+			let value = parse_value(value_string)?;
+			Ok(Self::Transmit(value))
 		} else {
 			Err(Self::Err::UnknownInstruction)
 		}
