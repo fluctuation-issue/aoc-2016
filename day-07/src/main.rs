@@ -120,7 +120,7 @@ fn part_2(ips: &[Ip7]) -> usize {
 
 fn main() -> aoc_utils::Result {
 	let lines = aoc_utils::input::read_lines()?;
-	let ips = lines.map(|line| Ok(Ip7::from_str(&line?)?)).collect::<Result<Vec<Ip7>, Box<dyn std::error::Error>>>()?;
+	let ips = lines.map(|line| Ok(Ip7::from_str(&line?)?)).collect::<aoc_utils::Result<Vec<Ip7>>>()?;
 	let ips_supporting_tls = part_1(&ips);
 	println!("{} ips support transport layer snooping", ips_supporting_tls);
 

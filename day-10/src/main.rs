@@ -32,7 +32,7 @@ fn main() -> aoc_utils::Result {
 	let lines = aoc_utils::input::read_lines()?;
 	let rules = lines
 		.map(|line| Ok(FactoryRule::from_str(&line?)?))
-		.collect::<Result<Vec<FactoryRule>,Box<dyn std::error::Error>>>()?;
+		.collect::<aoc_utils::Result<Vec<FactoryRule>>>()?;
 
 	let bot_id = part_1(&rules);
 	println!("Bot id with when comparing chips 61 and 17: {}", bot_id);

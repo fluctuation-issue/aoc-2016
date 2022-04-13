@@ -71,7 +71,7 @@ fn part_2(triangles: &[Triangle]) -> usize {
 
 fn main() -> aoc_utils::Result {
 	let lines = aoc_utils::input::read_lines()?;
-	let triangles: Vec<Triangle> = lines.map(|line| Ok(Triangle::try_from(line?)?)).collect::<Result<Vec<Triangle>, Box<dyn std::error::Error>>>()?;
+	let triangles: Vec<Triangle> = lines.map(|line| Ok(Triangle::try_from(line?)?)).collect::<aoc_utils::Result<Vec<Triangle>>>()?;
 	let possible_triangles = part_1(&triangles);
 	println!("{} triangles are possible.", possible_triangles);
 	let possible_triangles = part_2(&triangles);

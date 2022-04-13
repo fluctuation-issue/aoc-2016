@@ -17,7 +17,7 @@ fn part_2(rooms: &[Room]) {
 
 fn main() -> aoc_utils::Result {
 	let lines = aoc_utils::input::read_lines()?;
-	let rooms = lines.map(|line| Ok(Room::from_str(&line?)?)).collect::<Result<Vec<Room>,Box<dyn std::error::Error>>>()?;
+	let rooms = lines.map(|line| Ok(Room::from_str(&line?)?)).collect::<aoc_utils::Result<Vec<Room>>>()?;
 	let sector_ids_sum = part_1(&rooms);
 	println!("The sum of sector ids of valid rooms is: {}.", sector_ids_sum);
 

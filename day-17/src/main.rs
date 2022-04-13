@@ -199,7 +199,7 @@ fn part_2(passcode: &str) -> usize {
 	find_longest_path_length(passcode)
 }
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> aoc_utils::Result {
 	let mut lines = aoc_utils::input::read_lines()?;
 	let passcode = lines.next().expect("could not get first line")?;
 	let shortest_path = part_1(&passcode);

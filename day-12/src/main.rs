@@ -21,7 +21,7 @@ fn main() -> aoc_utils::Result {
 	let lines = aoc_utils::input::read_lines()?;
 	let instructions = lines
 		.map(|line| Ok(Instruction::from_str(&line?)?))
-		.collect::<Result<Vec<Instruction>,Box<dyn std::error::Error>>>()?;
+		.collect::<aoc_utils::Result<Vec<Instruction>>>()?;
 	let register_a_value = part_1(&instructions);
 	println!("After execution of instructions, register a is left with value: {}", register_a_value);
 
@@ -41,7 +41,7 @@ mod tests {
 		aoc_utils::test::assert_solution_from_example(|lines| {
 			let instructions = lines
 				.map(|line| Ok(Instruction::from_str(&line?)?))
-				.collect::<Result<Vec<Instruction>, Box<dyn std::error::Error>>>()?;
+				.collect::<aoc_utils::Result<Vec<Instruction>>>()?;
 			Ok(part_1(&instructions))
 		}, aoc_utils::test::ExampleInputFilePath::Default, 42).expect("could not read example file");
 	}

@@ -82,12 +82,12 @@ fn part_2(discs: &[Disc]) -> u32 {
 	find_first_time_capsule_can_be_obtained(&discs)
 }
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> aoc_utils::Result {
 	let lines = aoc_utils::input::read_lines()?;
 	let discs = lines
 		.into_iter()
 		.map(|line| Ok(Disc::from_str(&line?)?))
-		.collect::<Result<Vec<Disc>, Box<dyn std::error::Error>>>()?;
+		.collect::<aoc_utils::Result<Vec<Disc>>>()?;
 
 	let time = part_1(&discs);
 	println!("First time capsule could be gotten: {}", time);
@@ -113,7 +113,7 @@ mod tests {
 				let discs = lines
 					.into_iter()
 					.map(|line| Ok(Disc::from_str(&line?)?))
-					.collect::<Result<Vec<Disc>, Box<dyn std::error::Error>>>()?;
+					.collect::<aoc_utils::Result<Vec<Disc>>>()?;
 				Ok(part_1(&discs))
 			},
 			aoc_utils::test::ExampleInputFilePath::Default,

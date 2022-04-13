@@ -35,7 +35,7 @@ fn fill_disk(length: usize, initial_state: &str) -> String {
 	generate_checksum(disk)
 }
 
-fn main() -> Result<(),Box<dyn std::error::Error>> {
+fn main() -> aoc_utils::Result {
 	let input = aoc_utils::input::read_lines()?.next().expect("need at least one line to continue")?;
 	let disk_checksum = fill_disk(272, &input);
 	println!("generated disk checksum is: {}", disk_checksum);

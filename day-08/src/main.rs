@@ -69,7 +69,7 @@ fn main() -> aoc_utils::Result {
 	let lines = aoc_utils::input::read_lines()?;
 	let draw_instructions = lines
 		.map(|line| Ok(DrawInstruction::from_str(&line?)?))
-		.collect::<Result<Vec<DrawInstruction>, Box<dyn std::error::Error>>>()?;
+		.collect::<aoc_utils::Result<Vec<DrawInstruction>>>()?;
 	let lit_pixels = part_1(&draw_instructions);
 	println!("{} pixels should be lit.", lit_pixels);
 
