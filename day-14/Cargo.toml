@@ -6,5 +6,5 @@ edition = "2021"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-md5 = { path="../../aoc-helpers/lib/md5", version="^0.1.0" }
-aoc-utils = { path="../../aoc-helpers/lib/aoc-utils", version="^0.1.0" }
+md5 = { path="../../aoc-helpers/lib/md5", version="0" }
+aoc-utils = { path="../../aoc-helpers/lib/aoc-utils", version="0" }
