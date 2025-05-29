@@ -38,10 +38,10 @@ fn fill_disk(length: usize, initial_state: &str) -> String {
 fn main() -> aoc_utils::Result {
 	let input = aoc_utils::input::read_lines()?.next().expect("need at least one line to continue")?;
 	let disk_checksum = fill_disk(272, &input);
-	println!("generated disk checksum is: {}", disk_checksum);
+	println!("generated disk checksum is: {}", aoc_utils::output::highlight(disk_checksum));
 
 	let disk_checksum = fill_disk(35651584, &input);
-	println!("generated longer disk checksum is: {}", disk_checksum);
+	println!("generated longer disk checksum is: {}", aoc_utils::output::highlight(disk_checksum));
 	Ok(())
 }
 
