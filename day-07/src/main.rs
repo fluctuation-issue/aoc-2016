@@ -18,14 +18,14 @@ impl Ip7 {
 	}
 
 	fn supports_ssl(&self) -> bool {
-		let all_regular_aba = self.sequences.iter().map(|sequence| match sequence {
+		let all_regular_aba = self.sequences.iter().flat_map(|sequence| match sequence {
 			Ip7Sequence::Regular(sequence) => find_all_aba(sequence),
 			Ip7Sequence::Hypernet(_) => vec![],
-		}).flatten().collect::<Vec<_>>();
-		let all_hypernet_aba = self.sequences.iter().map(|sequence| match sequence {
+		}).collect::<Vec<_>>();
+		let all_hypernet_aba = self.sequences.iter().flat_map(|sequence| match sequence {
 			Ip7Sequence::Regular(_) => vec![],
 			Ip7Sequence::Hypernet(sequence) => find_all_aba(sequence),
-		}).flatten().collect::<Vec<_>>();
+		}).collect::<Vec<_>>();
 		all_regular_aba.iter().any(|(_, out_character, in_character)|
 			all_hypernet_aba
 				.iter().any(|(_, hypernet_out_character, hypernet_in_character)| out_character == hypernet_in_character && in_character == hypernet_out_character)
