@@ -5,3 +5,4 @@ edition = "2024"
 
 [dependencies]
 aoc-utils = { workspace = true }
+path-finding = { workspace = true }
