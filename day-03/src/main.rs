@@ -6,7 +6,7 @@ struct Triangle {
 
 impl Triangle {
 	fn is_possible(&self) -> bool {
-		let mut components = vec![self.a, self.b, self.c];
+		let mut components = [self.a, self.b, self.c];
 		components.sort_unstable();
 		components[0] + components[1] > components[2]
 	}
@@ -55,14 +55,14 @@ fn part_1(triangles: &[Triangle]) -> usize {
 
 fn reorganize_triangles(triangles: &[Triangle]) -> Vec<Triangle> {
 	assert_eq!(triangles.len() % 3, 0);
-	triangles.chunks(3).map(|triangles| {
+	triangles.chunks(3).flat_map(|triangles| {
 		assert!(triangles.len() == 3);
 		vec![
 		Triangle { a: triangles[0].a, b: triangles[1].a, c: triangles[2].a },
 		Triangle { a: triangles[0].b, b: triangles[1].b, c: triangles[2].b },
 		Triangle { a: triangles[0].c, b: triangles[1].c, c: triangles[2].c },
 	]
-	}).flatten().collect()
+	}).collect()
 }
 
 fn part_2(triangles: &[Triangle]) -> usize {
