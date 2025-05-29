@@ -180,10 +180,10 @@ fn main() -> aoc_utils::Result {
 	let lines = aoc_utils::input::read_lines()?;
 	let movement_groups = parse_movement_groups(lines)?;
 	let code = part_1(&movement_groups);
-	println!("code is {}", code);
+	println!("code is {}", aoc_utils::output::highlight(code));
 
 	let code = part_2(&movement_groups);
-	println!("bathroom code is {}", code);
+	println!("bathroom code is {}", aoc_utils::output::highlight(code));
 	Ok(())
 }
 
