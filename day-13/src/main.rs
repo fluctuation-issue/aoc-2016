@@ -143,11 +143,10 @@ fn main() -> aoc_utils::Result {
 		.expect("could not read first line")?
 		.parse::<u32>()?;
 	let minimum_steps = part_1(office_designer_favorite_number, 31, 39);
-	println!("Minimum number of steps is: {}", minimum_steps);
+	println!("Minimum number of steps is: {}", aoc_utils::output::highlight(minimum_steps));
 
-	println!();
 	let reached_positions = part_2(office_designer_favorite_number);
-	println!("Reachable positions: {}", reached_positions);
+	println!("Reachable positions: {}", aoc_utils::output::highlight(reached_positions));
 	Ok(())
 }
 
