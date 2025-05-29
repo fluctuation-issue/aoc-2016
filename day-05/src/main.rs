@@ -9,7 +9,7 @@ fn find_password(prefix: &str, desired_digest_prefix: &str) -> String {
 		let digest = md5_digest_to_hex(md5(&to_hash));
 		if digest.starts_with(desired_digest_prefix) {
 			password.push(digest.chars().nth(5).unwrap());
-			println!("suffix: {} / password: {}", suffix, password);
+			eprintln!("suffix: {} / password: {}", suffix, password);
 		}
 		suffix += 1;
 	}
@@ -42,11 +42,11 @@ fn find_password_v2(prefix: &str, desired_digest_prefix: &str) -> String {
 		}
 
 		let password = password_letters.iter().map(|letter| letter.unwrap_or('*')).collect::<String>();
-		print!("\x1b[1;1H"); // move to previous line
-		println!("Suffix: {} / password {} / digest {}", suffix - 1, password, digest);
+		eprint!("\x1b[1;1H"); // move to previous line
+		eprintln!("Suffix: {} / password {} / digest {}", suffix - 1, password, digest);
 
 		for (suffix, matching) in &matchings {
-			println!("{} {}", suffix, matching);
+			eprintln!("{} {}", suffix, matching);
 		}
 	}
 	password_letters.iter().map(|letter| letter.unwrap()).collect::<String>()
@@ -67,13 +67,13 @@ fn main() -> aoc_utils::Result {
 
 	let timer = std::time::Instant::now();
 	let door_password = part_1(&prefix);
-	println!("The door password is: {}", door_password);
-	println!("elapsed time: {}", timer.elapsed().as_secs_f32());
+	println!("The door password is: {}", aoc_utils::output::highlight(door_password));
+	eprintln!("elapsed time: {}", timer.elapsed().as_secs_f32());
 
 	let timer = std::time::Instant::now();
 	let door_password = part_2(&prefix);
-	println!("The updated door password is: {}", door_password);
-	println!("elapsed time: {}", timer.elapsed().as_secs_f32());
+	println!("The updated door password is: {}", aoc_utils::output::highlight(door_password));
+	eprintln!("elapsed time: {}", timer.elapsed().as_secs_f32());
 	Ok(())
 }
 
