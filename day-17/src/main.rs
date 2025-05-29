@@ -203,10 +203,10 @@ fn main() -> aoc_utils::Result {
 	let mut lines = aoc_utils::input::read_lines()?;
 	let passcode = lines.next().expect("could not get first line")?;
 	let shortest_path = part_1(&passcode);
-	println!("The shortest path is: {}", shortest_path);
+	println!("The shortest path is: {}", aoc_utils::output::highlight(shortest_path));
 
 	let longest_path_length = part_2(&passcode);
-	println!("The longest path is: {}", longest_path_length);
+	println!("The longest path is: {}", aoc_utils::output::highlight(longest_path_length));
 
 	Ok(())
 }
