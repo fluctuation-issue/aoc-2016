@@ -10,10 +10,10 @@ fn main() -> aoc_utils::Result {
 		.collect::<aoc_utils::Result<Vec<ScrambleInstruction>>>()?;
 
 	let scrambled = scramble(INITIAL, &instructions);
-	println!("Password is: {}", scrambled);
+	println!("Password is: {}", aoc_utils::output::highlight(scrambled));
 
 	let unscrambled = unscramble("fbgdceah", &instructions);
-	println!("Password is actually: {}", unscrambled);
+	println!("Password is actually: {}", aoc_utils::output::highlight(unscrambled));
 
 	Ok(())
 }
