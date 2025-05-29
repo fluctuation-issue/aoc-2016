@@ -71,7 +71,7 @@ fn main() -> aoc_utils::Result {
 		.map(|line| Ok(DrawInstruction::from_str(&line?)?))
 		.collect::<aoc_utils::Result<Vec<DrawInstruction>>>()?;
 	let lit_pixels = part_1(&draw_instructions);
-	println!("{} pixels should be lit.", lit_pixels);
+	println!("{} pixels should be lit.", aoc_utils::output::highlight(lit_pixels));
 
 	part_2(&draw_instructions);
 	Ok(())
