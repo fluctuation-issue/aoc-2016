@@ -96,13 +96,13 @@ fn main() -> aoc_utils::Result {
 	let safe_tiles = map.chars().fold(0, |acc, character| {
 		acc + if character == '.' { 1 } else { 0 }
 	});
-	println!("Safe tiles: {}", safe_tiles);
+	println!("Safe tiles: {}", aoc_utils::output::highlight(safe_tiles));
 
 	let map = generate_map(&input, 399_999);
 	let safe_tiles = map.chars().fold(0, |acc, character| {
 		acc + if character == '.' { 1 } else { 0 }
 	});
-	println!("Safe tiles: {}", safe_tiles);
+	println!("Safe tiles: {}", aoc_utils::output::highlight(safe_tiles));
 	Ok(())
 }
 
