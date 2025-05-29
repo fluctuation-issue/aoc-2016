@@ -69,9 +69,9 @@ fn main() -> aoc_utils::Result {
 	let number_of_elves = lines.next().expect("could not read first line")?.parse::<u32>()?;
 
 	let elf_number = find_elf_taking_all_presents(number_of_elves);
-	println!("Elf with all presents is: {}", elf_number);
+	println!("Elf with all presents is: {}", aoc_utils::output::highlight(elf_number));
 	let elf_number = find_elf_taking_all_presents_across(number_of_elves);
-	println!("Elf with all presents from across is: {}", elf_number);
+	println!("Elf with all presents from across is: {}", aoc_utils::output::highlight(elf_number));
 
 	Ok(())
 }
