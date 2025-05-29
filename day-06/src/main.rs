@@ -49,10 +49,10 @@ fn part_2(lines: aoc_utils::Lines) -> aoc_utils::Result<String> {
 fn main() -> aoc_utils::Result {
 	let lines = aoc_utils::input::read_lines()?;
 	let message = part_1(lines)?;
-	println!("message is: {}", message);
+	println!("message is: {}", aoc_utils::output::highlight(message));
 	let lines = aoc_utils::input::read_lines()?;
 	let message = part_2(lines)?;
-	println!("message is: {}", message);
+	println!("message is: {}", aoc_utils::output::highlight(message));
 	Ok(())
 }
 
