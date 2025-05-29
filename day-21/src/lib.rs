@@ -18,7 +18,7 @@ fn perform_scramble_instructions(
 
 fn perform_scramble_instruction(
 	result: &mut Vec<char>,
-	buffer: &mut Vec<bool>,
+	buffer: &mut [bool],
 	instruction: &ScrambleInstruction,
 	scramble: bool,
 ) {

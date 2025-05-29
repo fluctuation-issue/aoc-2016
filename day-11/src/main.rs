@@ -35,7 +35,7 @@ fn generate_all_valid_states_going(state: &RadioactiveState, destination_floor: 
 			.iter().collect::<Vec<_>>();
 		new_destination_items.extend(picked_items);
 		new_destination_items.sort();
-		let new_destination_items: Vec<_> = new_destination_items.into_iter().map(Clone::clone).collect();
+		let new_destination_items: Vec<_> = new_destination_items.into_iter().cloned().collect();
 		if !is_generated_state_valid(&new_start_items, &new_destination_items) {
 			continue
 		}

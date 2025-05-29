@@ -6,12 +6,6 @@ struct GridPosition {
 	y: u32,
 }
 
-impl GridPosition {
-	fn taxicab_distance(&self, other: &Self) -> u32 {
-		((self.x as i32 - other.x as i32).abs() + (self.y as i32 - other.y as i32).abs()) as u32
-	}
-}
-
 #[derive(Debug)]
 enum ParseGridNodeError {
 	MissingX,
@@ -86,32 +80,6 @@ fn get_viable_pairs_count(nodes: &[GridNode]) -> usize {
 		}
 	}
 	result
-}
-
-#[derive(Eq,PartialEq,Hash,Clone)]
-struct State {
-	cost: usize,
-	goal_data_position: GridPosition,
-	nodes: Vec<GridNode>,
-}
-
-impl State {
-	fn distance_to_origin(&self) -> u32 {
-		self.goal_data_position.taxicab_distance(&GridPosition { x: 0, y: 0 })
-	}
-}
-
-impl std::cmp::Ord for State {
-	fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-		other.distance_to_origin().cmp(&self.distance_to_origin())
-			.then_with(|| other.cost.cmp(&self.cost))
-	}
-}
-
-impl std::cmp::PartialOrd for State {
-	fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-		Some(self.cmp(other))
-	}
 }
 
 fn is_wall(current_position: &GridPosition, nodes: &HashMap<GridPosition, GridNode>) -> bool {
