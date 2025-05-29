@@ -111,8 +111,8 @@ fn find_minimum_steps(blocks: &[Block], width: usize, height: usize, origin: Pos
 		if done_states.contains(&state) {
 			continue
 		}
-		print!("\x1b[1A\x1b[K");
-		println!("min cost: {} / states: {} / done: {} / current cost: {} / visited: {}/{} {:?}", min_cost, heap.len(), done_states.len(), state.cost, state.visited.len(), targets_count, state.visited);
+		eprint!("\x1b[1A\x1b[K");
+		eprintln!("min cost: {} / states: {} / done: {} / current cost: {} / visited: {}/{} {:?}", min_cost, heap.len(), done_states.len(), state.cost, state.visited.len(), targets_count, state.visited);
 
 		for new_position in new_positions(width, height, &state) {
 			let new_visited = match blocks[new_position.x + new_position.y * width] {
@@ -193,11 +193,11 @@ fn find_minimum_steps_returning_to_zero(blocks: &[Block], width: usize, height: 
 			let point_a = number_positions[i].clone();
 			let point_b = number_positions[j].clone();
 			distances.insert((i, j), find_minimum_steps_to(blocks, width, height, point_a, point_b));
-			println!("{:?}", distances);
+			eprintln!("{:?}", distances);
 		}
 	}
 
-	println!("{:?}", distances);
+	eprintln!("{:?}", distances);
 
 	let mut min_distance = usize::MAX;
 	let number_indexes = (1..number_positions.len()).collect::<Vec<_>>();
@@ -223,10 +223,10 @@ fn main() -> aoc_utils::Result {
 	let input = lines.join("\n");
 	let (width, height, origin, blocks) = parse_blocks(&input);
 	let minimum_steps = find_minimum_steps(&blocks, width, height, origin.clone());
-	println!("Minimum steps: {}", minimum_steps);
+	println!("Minimum steps: {}", aoc_utils::output::highlight(minimum_steps));
 
 	let minimum_steps = find_minimum_steps_returning_to_zero(&blocks, width, height, origin);
-	println!("Minimum steps to reach targets and return to zero: {}", minimum_steps);
+	println!("Minimum steps to reach targets and return to zero: {}", aoc_utils::output::highlight(minimum_steps));
 
 	Ok(())
 }
