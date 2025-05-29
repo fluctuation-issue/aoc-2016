@@ -172,6 +172,7 @@ name = "day-22"
 version = "0.1.0"
 dependencies = [
  "aoc-utils",
+ "path-finding",
 ]
 
 [[package]]
@@ -199,4 +200,15 @@ dependencies = [
 
 [[package]]
 name = "md5"
+version = "0.1.0"
+
+[[package]]
+name = "path-finding"
+version = "0.4.0"
+dependencies = [
+ "point",
+]
+
+[[package]]
+name = "point"
 version = "0.1.0"

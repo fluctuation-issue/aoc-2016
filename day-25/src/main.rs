@@ -48,7 +48,7 @@ fn main() -> aoc_utils::Result {
 			steps += 1;
 			emulator.step();
 		}
-		println!("starting with register a at {} did not alternate, in {} steps.", current_start_a, steps);
+		eprintln!("starting with register a at {} did not alternate, in {} steps.", current_start_a, steps);
 		emulator.reset();
 		if !*previous_is_valid.borrow() {
 			*current_alternating_count.borrow_mut() = 0;
@@ -56,7 +56,7 @@ fn main() -> aoc_utils::Result {
 			current_start_a += 1;
 		}
 	}
-	println!("must start with register a {}", current_start_a);
+	println!("must start with register a {}", aoc_utils::output::highlight(current_start_a));
 
 	Ok(())
 }
