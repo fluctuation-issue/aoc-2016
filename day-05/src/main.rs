@@ -21,7 +21,7 @@ fn find_password_v2(prefix: &str, desired_digest_prefix: &str) -> String {
 	let mut matchings = Vec::new();
 
 	let mut suffix = 0;
-	let mut password_letters = vec![None; 8];
+	let mut password_letters = [None; 8];
 	while password_letters.iter().any(|letter| letter.is_none()) {
 		let to_hash = format!("{}{}", prefix, suffix);
 		suffix += 1;
