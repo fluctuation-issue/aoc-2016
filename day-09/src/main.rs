@@ -66,7 +66,7 @@ fn get_length_compressed_v2(compressed: &str) -> usize {
 				let repetitions = compression_values[1];
 
 				decompressed_length += open_parenthesis;
-				let repeated = &message[index+open_parenthesis+closing_parenthesis+1..index+open_parenthesis+closing_parenthesis+1+repeated_size as usize];
+				let repeated = &message[index+open_parenthesis+closing_parenthesis+1..index+open_parenthesis+closing_parenthesis+1+repeated_size];
 				decompressed_length += repetitions * get_length_compressed_v2(repeated);
 
 				index += open_parenthesis + closing_parenthesis + 1 + repeated_size;
