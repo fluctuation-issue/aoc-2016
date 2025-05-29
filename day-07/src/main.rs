@@ -122,10 +122,10 @@ fn main() -> aoc_utils::Result {
 	let lines = aoc_utils::input::read_lines()?;
 	let ips = lines.map(|line| Ok(Ip7::from_str(&line?)?)).collect::<aoc_utils::Result<Vec<Ip7>>>()?;
 	let ips_supporting_tls = part_1(&ips);
-	println!("{} ips support transport layer snooping", ips_supporting_tls);
+	println!("{} ips support transport layer snooping", aoc_utils::output::highlight(ips_supporting_tls));
 
 	let ips_supporting_ssl = part_2(&ips);
-	println!("{} ips support super secret listening", ips_supporting_ssl);
+	println!("{} ips support super secret listening", aoc_utils::output::highlight(ips_supporting_ssl));
 	Ok(())
 }
 
