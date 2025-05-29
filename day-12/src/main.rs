@@ -23,10 +23,10 @@ fn main() -> aoc_utils::Result {
 		.map(|line| Ok(Instruction::from_str(&line?)?))
 		.collect::<aoc_utils::Result<Vec<Instruction>>>()?;
 	let register_a_value = part_1(&instructions);
-	println!("After execution of instructions, register a is left with value: {}", register_a_value);
+	println!("After execution of instructions, register a is left with value: {}", aoc_utils::output::highlight(register_a_value));
 
 	let register_a_value = part_2(&instructions);
-	println!("After execution of instructions and replacing the register c with a value of 1, register a is left with value: {}", register_a_value);
+	println!("After execution of instructions and replacing the register c with a value of 1, register a is left with value: {}", aoc_utils::output::highlight(register_a_value));
 	Ok(())
 }
 
