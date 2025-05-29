@@ -90,12 +90,12 @@ fn main() -> aoc_utils::Result {
 		.collect::<aoc_utils::Result<Vec<Disc>>>()?;
 
 	let time = part_1(&discs);
-	println!("First time capsule could be gotten: {}", time);
+	println!("First time capsule could be gotten: {}", aoc_utils::output::highlight(time));
 
 	let time = part_2(&discs);
 	println!(
 		"First time capsule could be gotten with additional disc: {}",
-		time
+		aoc_utils::output::highlight(time)
 	);
 	Ok(())
 }
