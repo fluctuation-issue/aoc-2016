@@ -62,10 +62,10 @@ fn compute_pad_keys<D: Fn(&str, u32) -> String>(number_of_pad_keys: usize, salt:
 
 		if let Some(triple_letter) = get_triple(&current_digest) {
 			if any_has_letter_five_in_a_row(buffer_digests.iter(), triple_letter) {
-				println!("\x1b[1A\x1b[K pad keys len: {} / current digest: {} / index: {} / letter: {}", pad_keys.len(), current_digest, suffix, triple_letter);
+				eprintln!("\x1b[1A\x1b[K pad keys len: {} / current digest: {} / index: {} / letter: {}", pad_keys.len(), current_digest, suffix, triple_letter);
 				pad_keys.push(suffix);
 			} else {
-				println!("\x1b[1A\x1b[K pad keys len: {} / current digest: {} / index: {}", pad_keys.len(), current_digest, suffix);
+				eprintln!("\x1b[1A\x1b[K pad keys len: {} / current digest: {} / index: {}", pad_keys.len(), current_digest, suffix);
 			}
 
 		}
@@ -99,10 +99,10 @@ fn main() -> aoc_utils::Result {
 	let mut lines = aoc_utils::input::read_lines()?;
 	let salt = lines.next().expect("could not read first line")?;
 	let suffix = part_1(&salt);
-	println!("One-time pad key is produced at index: {}", suffix);
+	println!("One-time pad key is produced at index: {}", aoc_utils::output::highlight(suffix));
 
 	let suffix = part_2(&salt);
-	println!("One-time pad key using extending is produced at index: {}", suffix);
+	println!("One-time pad key using extending is produced at index: {}", aoc_utils::output::highlight(suffix));
 
 	Ok(())
 }
