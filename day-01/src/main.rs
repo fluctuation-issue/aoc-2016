@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-#[derive(Eq,PartialEq,Hash,Clone)]
+#[derive(Eq, PartialEq, Hash, Clone)]
 struct Coordinates {
 	x: i32,
 	y: i32,
@@ -33,7 +33,10 @@ struct Instruction {
 }
 
 enum Orientation {
-	North, South, East, West
+	North,
+	South,
+	East,
+	West,
 }
 
 impl Orientation {
@@ -50,7 +53,7 @@ impl Orientation {
 				Self::West => Self::South,
 				Self::South => Self::East,
 				Self::East => Self::North,
-			}
+			},
 		}
 	}
 }
@@ -62,7 +65,10 @@ struct Walker {
 
 impl Walker {
 	fn new() -> Self {
-		Self { coordinates: Coordinates::origin(), orientation: Orientation::North }
+		Self {
+			coordinates: Coordinates::origin(),
+			orientation: Orientation::North,
+		}
 	}
 
 	fn follow_instructions(&mut self, instructions: &[Instruction]) {
@@ -74,10 +80,22 @@ impl Walker {
 	fn follow_instruction(&mut self, instruction: &Instruction) {
 		self.orientation = self.orientation.changing_direction(&instruction.direction);
 		let movement = match self.orientation {
-			Orientation::North => Coordinates { x: 0, y: instruction.amount },
-			Orientation::South => Coordinates { x: 0, y: -instruction.amount },
-			Orientation::East => Coordinates { x: instruction.amount, y: 0 },
-			Orientation::West => Coordinates { x: -instruction.amount, y: 0 },
+			Orientation::North => Coordinates {
+				x: 0,
+				y: instruction.amount,
+			},
+			Orientation::South => Coordinates {
+				x: 0,
+				y: -instruction.amount,
+			},
+			Orientation::East => Coordinates {
+				x: instruction.amount,
+				y: 0,
+			},
+			Orientation::West => Coordinates {
+				x: -instruction.amount,
+				y: 0,
+			},
 		};
 		self.coordinates.x += movement.x;
 		self.coordinates.y += movement.y;
@@ -93,27 +111,45 @@ fn main() -> aoc_utils::Result {
 	let instructions = parse_instructions(lines)?;
 
 	let easter_bunny_headquarters_distance = part_1(&instructions);
-	println!("Easter bunny HQ appears to be {} blocks away.", easter_bunny_headquarters_distance);
+	println!(
+		"Easter bunny HQ appears to be {} blocks away.",
+		aoc_utils::output::highlight(easter_bunny_headquarters_distance)
+	);
 	let easter_bunny_headquarters_distance = part_2(&instructions);
-	println!("Easter bunny HQ is actually {} blocks away.", easter_bunny_headquarters_distance);
+	println!(
+		"Easter bunny HQ is actually {} blocks away.",
+		aoc_utils::output::highlight(easter_bunny_headquarters_distance)
+	);
 	Ok(())
 }
 
 fn part_1(instructions: &[Instruction]) -> i32 {
 	let mut walker = Walker::new();
 	walker.follow_instructions(instructions);
-	walker.get_coordinates().taxicab_distance_to(&Coordinates::origin())
+	walker
+		.get_coordinates()
+		.taxicab_distance_to(&Coordinates::origin())
 }
 
 fn get_walking_coordinates(from: &Coordinates, to: &Coordinates) -> Vec<Coordinates> {
 	if from.x < to.x {
-		(from.x+1..=to.x).map(|x| Coordinates { x, y: from.y }).collect()
+		(from.x + 1..=to.x)
+			.map(|x| Coordinates { x, y: from.y })
+			.collect()
 	} else if from.x > to.x {
-		(to.x..from.x).rev().map(|x| Coordinates { x, y: from.y }).collect()
+		(to.x..from.x)
+			.rev()
+			.map(|x| Coordinates { x, y: from.y })
+			.collect()
 	} else if from.y < to.y {
-		(from.y+1..=to.y).map(|y| Coordinates { x: from.x, y }).collect()
+		(from.y + 1..=to.y)
+			.map(|y| Coordinates { x: from.x, y })
+			.collect()
 	} else {
-		(to.y..from.y).rev().map(|y| Coordinates { x: from.x, y }).collect()
+		(to.y..from.y)
+			.rev()
+			.map(|y| Coordinates { x: from.x, y })
+			.collect()
 	}
 }
 
@@ -128,7 +164,7 @@ fn first_coordinates_visited(instructions: &[Instruction]) -> Coordinates {
 
 		for coordinates in get_walking_coordinates(&previous_coordinates, new_coordinates) {
 			if visited_coordinates.contains(&coordinates) {
-				return coordinates
+				return coordinates;
 			} else {
 				visited_coordinates.insert(coordinates);
 			}
@@ -144,31 +180,44 @@ fn part_2(instructions: &[Instruction]) -> i32 {
 }
 
 fn parse_instructions(mut lines: aoc_utils::Lines) -> aoc_utils::Result<Vec<Instruction>> {
-	Ok(lines.next().expect("instructions not provided")?.split(',').map(|instruction_text| {
-		let instruction_text = instruction_text.trim();
-		if instruction_text.is_empty() {
-			panic!("invalid instruction");
-		}
-		let direction = match instruction_text.chars().next().unwrap() {
-			'R' => Direction::Right,
-			'L' => Direction::Left,
-			_ => panic!("invalid direction"),
-		};
-		let amount = instruction_text[1..].trim().parse::<i32>().expect("invalid amount");
-		Instruction { direction, amount }
-	}).collect())
+	Ok(lines
+		.next()
+		.expect("instructions not provided")?
+		.split(',')
+		.map(|instruction_text| {
+			let instruction_text = instruction_text.trim();
+			if instruction_text.is_empty() {
+				panic!("invalid instruction");
+			}
+			let direction = match instruction_text.chars().next().unwrap() {
+				'R' => Direction::Right,
+				'L' => Direction::Left,
+				_ => panic!("invalid direction"),
+			};
+			let amount = instruction_text[1..]
+				.trim()
+				.parse::<i32>()
+				.expect("invalid amount");
+			Instruction { direction, amount }
+		})
+		.collect())
 }
-
 
 #[cfg(test)]
 mod tests {
-	use super::{Instruction,Direction,Walker,Coordinates,first_coordinates_visited};
+	use super::{first_coordinates_visited, Coordinates, Direction, Instruction, Walker};
 
 	#[test]
 	fn test_walker_1() {
 		let instructions = vec![
-			Instruction { direction: Direction::Right, amount: 2 },
-			Instruction { direction: Direction::Left, amount: 3 },
+			Instruction {
+				direction: Direction::Right,
+				amount: 2,
+			},
+			Instruction {
+				direction: Direction::Left,
+				amount: 3,
+			},
 		];
 		let mut walker = Walker::new();
 		walker.follow_instructions(&instructions);
@@ -181,9 +230,18 @@ mod tests {
 	#[test]
 	fn test_walker_2() {
 		let instructions = vec![
-			Instruction { direction: Direction::Right, amount: 2 },
-			Instruction { direction: Direction::Right, amount: 2 },
-			Instruction { direction: Direction::Right, amount: 2 },
+			Instruction {
+				direction: Direction::Right,
+				amount: 2,
+			},
+			Instruction {
+				direction: Direction::Right,
+				amount: 2,
+			},
+			Instruction {
+				direction: Direction::Right,
+				amount: 2,
+			},
 		];
 		let mut walker = Walker::new();
 		walker.follow_instructions(&instructions);
@@ -196,10 +254,22 @@ mod tests {
 	#[test]
 	fn test_first_coordinates_visited() {
 		let instructions = vec![
-			Instruction { direction: Direction::Right, amount: 8 },
-			Instruction { direction: Direction::Right, amount: 4 },
-			Instruction { direction: Direction::Right, amount: 4 },
-			Instruction { direction: Direction::Right, amount: 8 },
+			Instruction {
+				direction: Direction::Right,
+				amount: 8,
+			},
+			Instruction {
+				direction: Direction::Right,
+				amount: 4,
+			},
+			Instruction {
+				direction: Direction::Right,
+				amount: 4,
+			},
+			Instruction {
+				direction: Direction::Right,
+				amount: 8,
+			},
 		];
 		let intersection = first_coordinates_visited(&instructions);
 		assert_eq!(intersection.x, 4);
