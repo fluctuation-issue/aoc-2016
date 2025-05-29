@@ -97,9 +97,9 @@ fn find_minimum_steps(radioactive_state: &RadioactiveState) -> usize {
 	let mut encountered = HashSet::new();
 	let mut skipped = 0;
 	while let Some(state) = heap.pop() {
-		print!("\x1b[2J"); // clear screen
-		print!("\x1b[1;1H"); // move to top left
-		println!("states: {} / skipped: {} / current cost: {} / current mean position: {} / current elevator position: {}", heap.len(), skipped, state.get_cost(), state.get_mean_position(), state.get_elevator_position());
+		eprint!("\x1b[2J"); // clear screen
+		eprint!("\x1b[1;1H"); // move to top left
+		eprintln!("states: {} / skipped: {} / current cost: {} / current mean position: {} / current elevator position: {}", heap.len(), skipped, state.get_cost(), state.get_mean_position(), state.get_elevator_position());
 		if state.get_cost() >= minimum_steps {
 			continue
 		}
@@ -113,7 +113,7 @@ fn find_minimum_steps(radioactive_state: &RadioactiveState) -> usize {
 		if state.all_items_have_been_moved() {
 			if state.get_cost() < minimum_steps {
 				minimum_steps = state.get_cost();
-				println!("new minimum: {}", minimum_steps);
+				eprintln!("new minimum: {}", minimum_steps);
 			}
 			continue
 		}
@@ -152,9 +152,9 @@ fn main() -> aoc_utils::Result {
 	let lines = aoc_utils::input::read_lines()?;
 	let initial_state = RadioactiveState::try_from(lines)?;
 	let minimum_steps = part_1(&initial_state);
-	println!("At least {} steps are required to move microchips and generators.", minimum_steps);
+	println!("At least {} steps are required to move microchips and generators.", aoc_utils::output::highlight(minimum_steps));
 	let minimum_steps = part_2(&initial_state);
-	println!("At least {} steps are required to move microchips and generators with the additional items.", minimum_steps);
+	println!("At least {} steps are required to move microchips and generators with the additional items.", aoc_utils::output::highlight(minimum_steps));
 	Ok(())
 }
 
