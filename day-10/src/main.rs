@@ -35,9 +35,9 @@ fn main() -> aoc_utils::Result {
 		.collect::<aoc_utils::Result<Vec<FactoryRule>>>()?;
 
 	let bot_id = part_1(&rules);
-	println!("Bot id with when comparing chips 61 and 17: {}", bot_id);
+	println!("Bot id with when comparing chips 61 and 17: {}", aoc_utils::output::highlight(bot_id));
 
 	let outputs_product = part_2(&rules);
-	println!("Product of outputs 0, 1, and 2 is: {}", outputs_product);
+	println!("Product of outputs 0, 1, and 2 is: {}", aoc_utils::output::highlight(outputs_product));
 	Ok(())
 }
