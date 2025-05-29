@@ -41,7 +41,7 @@ impl Emulator {
 		let b = self.registers.get(&'b').unwrap();
 		let c = self.registers.get(&'c').unwrap();
 		let d = self.registers.get(&'d').unwrap();
-		println!("{}: a {} / b {} / c {} / d {}", self.instruction_index, a, b, c, d);
+		eprintln!("{}: a {} / b {} / c {} / d {}", self.instruction_index, a, b, c, d);
 
 		if !self.is_done() {
 			let instruction = self.instructions[self.instruction_index].instruction.clone();
