@@ -89,10 +89,10 @@ fn main() -> aoc_utils::Result {
 	let first_line = lines.next().expect("could not read first line")?;
 
 	let decompressed_length = part_1(&first_line);
-	println!("Decompressed length: {}", decompressed_length);
+	println!("Decompressed length: {}", aoc_utils::output::highlight(decompressed_length));
 
 	let decompressed_length_v2 = part_2(&first_line);
-	println!("Decompressed length using version 2: {}", decompressed_length_v2);
+	println!("Decompressed length using version 2: {}", aoc_utils::output::highlight(decompressed_length_v2));
 	Ok(())
 }
 
